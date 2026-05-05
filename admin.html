@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Contact Settings</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: rgba(255, 255, 255, 0.05);
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #e2e8f0;
+    --accent: #0ea5e9;
+    --accent-hover: #38bdf8;
+    --success: #10b981;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .admin-container {
+    width: 100%;
+    max-width: 600px;
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  .admin-header {
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .admin-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .admin-header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 8px;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus {
+    border-color: var(--accent);
+  }
+
+  .input-row {
+    display: flex;
+    gap: 16px;
+  }
+  .input-row > div {
+    flex: 1;
+  }
+
+  .help-text {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 6px;
+    display: block;
+  }
+
+  .save-btn {
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 16px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 10px;
+  }
+
+  .save-btn:hover {
+    background: var(--accent-hover);
+  }
+
+  .save-btn:disabled {
+    background: #334155;
+    cursor: not-allowed;
+  }
+
+  .toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--success);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transform: translateY(-100px);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+
+  .toast.show {
+    transform: translateY(0);
+  }
+
+  .loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 17, 23, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 18px;
+    transition: opacity 0.3s;
+  }
+
+  .loading-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loader">Loading current settings...</div>
+<div class="toast" id="toast">Settings saved successfully!</div>
+
+<div class="admin-container">
+  <div class="admin-header">
+    <h1>Contact Details Manager</h1>
+    <p>Update the information displayed across the website.</p>
+  </div>
+
+  <form id="adminForm">
+    <div class="form-group">
+      <label>Main Phone Number</label>
+      <input type="text" id="inpPhone" placeholder="e.g. 077 35 46 981" required>
+    </div>
+
+    <div class="input-row">
+      <div class="form-group">
+        <label>Primary WhatsApp (Display)</label>
+        <input type="text" id="inpWa1Display" placeholder="077 69 70 883">
+      </div>
+      <div class="form-group">
+        <label>Primary WhatsApp (Link)</label>
+        <input type="text" id="inpWa1Link" placeholder="94776970883">
+        <span class="help-text">Country code without + (e.g. 94...)</span>
+      </div>
+    </div>
+
+    <div class="input-row">
+      <div class="form-group">
+        <label>Secondary WhatsApp (Display)</label>
+        <input type="text" id="inpWa2Display" placeholder="076 18 088 337">
+      </div>
+      <div class="form-group">
+        <label>Secondary WhatsApp (Link)</label>
+        <input type="text" id="inpWa2Link" placeholder="94761808337">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="inpEmail" placeholder="rameezikram64@gmail.com" required>
+    </div>
+
+    <div class="form-group">
+      <label>Location Text</label>
+      <input type="text" id="inpLocation" placeholder="Main Street, Akkaraipattu, Sri Lanka" required>
+    </div>
+
+    <button type="submit" class="save-btn" id="btnSave">Save Changes</button>
+  </form>
+</div>
+
+<script type="module">
+  // ============================================================
+  // PASTE YOUR FIREBASE CONFIG HERE
+  // ============================================================
+  const firebaseConfig = {
+    apiKey:            "YOUR_API_KEY",
+    authDomain:        "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId:         "YOUR_PROJECT_ID",
+    storageBucket:     "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId:             "YOUR_APP_ID"
+  };
+
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  let db = null;
+  const loader = document.getElementById('loader');
+  const btnSave = document.getElementById('btnSave');
+  const toast = document.getElementById('toast');
+
+  // Form inputs
+  const fields = {
+    phone: document.getElementById('inpPhone'),
+    wa1Display: document.getElementById('inpWa1Display'),
+    wa1Link: document.getElementById('inpWa1Link'),
+    wa2Display: document.getElementById('inpWa2Display'),
+    wa2Link: document.getElementById('inpWa2Link'),
+    email: document.getElementById('inpEmail'),
+    location: document.getElementById('inpLocation')
+  };
+
+  try {
+    if (firebaseConfig.apiKey && firebaseConfig.apiKey !== 'YOUR_API_KEY') {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      loadData();
+    } else {
+      loader.textContent = "Error: Please add Firebase config to the code.";
+    }
+  } catch(e) {
+    loader.textContent = "Initialization failed.";
+    console.error(e);
+  }
+
+  // Fetch current data
+  async function loadData() {
+    try {
+      const snap = await getDoc(doc(db, 'settings', 'contact'));
+      if (snap.exists()) {
+        const d = snap.data();
+        fields.phone.value = d.phone || '';
+        fields.wa1Display.value = d.wa1Display || '';
+        fields.wa1Link.value = d.wa1Link || '';
+        fields.wa2Display.value = d.wa2Display || '';
+        fields.wa2Link.value = d.wa2Link || '';
+        fields.email.value = d.email || '';
+        fields.location.value = d.location || '';
+      }
+      loader.classList.add('hidden');
+    } catch (e) {
+      loader.textContent = "Failed to load database. Check console.";
+      console.error(e);
+    }
+  }
+
+  // Save updated data
+  document.getElementById('adminForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!db) return alert("Firebase not configured!");
+
+    btnSave.disabled = true;
+    btnSave.textContent = "Saving...";
+
+    const dataToSave = {
+      phone: fields.phone.value.trim(),
+      wa1Display: fields.wa1Display.value.trim(),
+      wa1Link: fields.wa1Link.value.trim().replace(/\s|\+/g, ''), // Strip spaces/+ from links
+      wa2Display: fields.wa2Display.value.trim(),
+      wa2Link: fields.wa2Link.value.trim().replace(/\s|\+/g, ''),
+      email: fields.email.value.trim(),
+      location: fields.location.value.trim()
+    };
+
+    try {
+      await setDoc(doc(db, 'settings', 'contact'), dataToSave);
+      showToast();
+    } catch (error) {
+      alert("Error saving data: " + error.message);
+    } finally {
+      btnSave.disabled = false;
+      btnSave.textContent = "Save Changes";
+    }
+  });
+
+  function showToast() {
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+</script>
+</body>
+</html>
