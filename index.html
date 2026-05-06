@@ -4,6 +4,8 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="description" content="Riha Offset Printers — Akkaraipattu, Sri Lanka. Three decades of precision offset printing."/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
 <title>Riha Offset Printers — Akkaraipattu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -240,11 +242,24 @@ nav {
   padding: 100px 5vw;
 }
 
+/* ==========================================================================
+   UPDATED HERO BACKGROUND (VIDEO)
+   ========================================================================== */
 .hero-bg {
   position: absolute;
   inset: 0;
   z-index: var(--z-bg);
-  background: url('machinary.jpg') center center/cover no-repeat;
+  background: var(--ink); /* Dark fallback color while video loads */
+  overflow: hidden;
+}
+
+.hero-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
 .hero-bg::after {
@@ -252,6 +267,7 @@ nav {
   position: absolute;
   inset: 0;
   background: linear-gradient(110deg, rgba(8, 10, 18, 0.95) 0%, rgba(13, 18, 35, 0.88) 45%, rgba(26, 39, 68, 0.70) 75%, rgba(8, 10, 18, 0.65) 100%);
+  z-index: 1; /* Keeps the cinematic gradient over the video */
 }
 
 .hero-grid {
@@ -332,14 +348,49 @@ nav {
 
 .hero-brand {
   font-family: var(--font-display);
-  line-height: 0.90;
-  margin-bottom: 24px;
-  animation: fadeUp 0.8s 0.1s var(--ease-smooth) both;
+  line-height: 1.05;
+  margin-bottom: 32px;
+  /* Removed the standard fadeUp from here so the children can do their own thing */
 }
 
-.hero-brand-l1 { font-size: clamp(58px, 9.5vw, 124px); font-weight: 900; color: #fff; letter-spacing: -2px; display: block; }
-.hero-brand-l2 { font-size: clamp(52px, 8.8vw, 114px); font-weight: 900; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.25); letter-spacing: -2px; display: block; }
-.hero-brand-l3 { font-size: clamp(36px, 6vw, 80px); font-weight: 700; font-style: italic; color: var(--brand); letter-spacing: -1px; display: block; }
+.hero-brand-l1 { 
+  font-size: clamp(58px, 9.5vw, 124px); 
+  font-weight: 900; 
+  color: #fff; 
+  letter-spacing: -2px; 
+  display: block; 
+  /* Chained: Slides in from left, then starts breathing */
+  animation: 
+    enterSlideRight 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both, 
+    breatheGlow 4.5s ease-in-out infinite 1s; 
+}
+
+.hero-brand-l2 { 
+  font-size: clamp(52px, 8.8vw, 114px); 
+  font-weight: 900; 
+  color: transparent; 
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.25); 
+  letter-spacing: -2px; 
+  display: block; 
+  /* Chained: Blurs in with a slight delay, then pulses */
+  animation: 
+    enterCinematicBlur 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s both, 
+    strokePulse 4.5s ease-in-out infinite 1.5s; 
+}
+
+.hero-brand-l3 { 
+  font-size: clamp(36px, 6vw, 80px); 
+  font-weight: 700; 
+  font-style: italic; 
+  color: var(--brand); 
+  letter-spacing: -1px; 
+  display: block; 
+  /* Serious, grounded entrance: Slow fade up with a subtle blur, no bouncing */
+  animation: enterElegantReveal 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.8s both; 
+}
+
+
+
 
 .hero-tagline {
   font-family: var(--font-display);
@@ -690,12 +741,48 @@ section { padding: 100px 5vw; }
 .contact-info h2 { margin-bottom: 16px; }
 .contact-info > p { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 40px; }
 
+
+/* Optional: If the phone clipart is too dark against your var(--press) background, uncomment the line below */
+/* .contact-item-icon:first-child img { filter: invert(1); } */
+
 .contact-items { display: flex; flex-direction: column; gap: 24px; }
 .contact-item { display: flex; gap: 16px; align-items: flex-start; }
-.contact-item-icon { width: 44px; height: 44px; flex-shrink: 0; background: var(--press); color: #fff; display: grid; place-items: center; font-size: 18px; }
+.contact-item-icon { width: 44px; height: 44px; flex-shrink: 0; background: var(--press); color: #fff; display: grid; place-items: center; font-size: 18px; border-radius:12px; }
 
 .contact-item-body strong { display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--brand); margin-bottom: 4px; }
-.contact-item-body span, .contact-item-body a { font-size: 14px; color: var(--ink); line-height: 1.8; display: block; transition: color var(--transition-fast); }
+/* Keeps the location text acting normally */
+.contact-item-body span { 
+  font-size: 14px; 
+  color: var(--ink); 
+  line-height: 1.8; 
+  display: block; 
+}
+@media (max-width: 900px) {
+  .contact-form-box {
+    margin-top: 20px; /* Pushes the blue box down a bit more on mobile */
+  }
+}
+
+/* Forces the numbers/emails to sit side-by-side */
+.contact-item-body a { 
+  font-size: 14px; 
+  color: var(--ink); 
+  line-height: 1.8; 
+  display: inline-block; /* This prevents them from dropping below */
+  margin-right: 16px; 
+  position: relative;
+  transition: color var(--transition-fast); 
+}
+
+/* Adds a clean visual divider ( | ) between the two numbers */
+.contact-item-body a:not(:last-of-type)::after {
+  content: '|';
+  position: absolute;
+  right: -10px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
 .contact-item-body a:hover { color: var(--brand); }
 
 .contact-form-box { background: var(--press); padding: 48px; position: relative; box-shadow: var(--shadow-float); }
@@ -799,9 +886,25 @@ footer { background: var(--ink); padding: 60px 5vw 32px; }
 
 .wa-btn svg { width: 28px; height: 28px; fill: #fff; }
 
+
+.contact-item-icon img {
+  width: 32px;  /* Slightly larger since the box is gone */
+  height: 32px; 
+  object-fit: contain;
+  background-color: transparent; 
+}
+
+
+/* Optional: If the phone clipart is too dark against your var(--press) background, uncomment the line below */
+/* .contact-item-icon:first-child img { filter: invert(1); } */
+
 @keyframes pulse-wa {
   0%, 100% { box-shadow: var(--shadow-glow); }
   50% { box-shadow: var(--shadow-glow-hover); }
+}
+@keyframes enterElegantReveal {
+  0% { opacity: 0; transform: translateY(15px); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
 .wa-popup { display: none; flex-direction: column; gap: 8px; }
@@ -1007,6 +1110,115 @@ p + p {
     max-height: 35px;
   }
 }
+/* ==========================================================================
+   HERO TEXT ENTRANCE ANIMATIONS
+   ========================================================================== */
+@keyframes enterSlideRight {
+  0% { opacity: 0; transform: translateX(-50px); letter-spacing: 10px; }
+  100% { opacity: 1; transform: translateX(0); letter-spacing: -2px; }
+}
+
+@keyframes enterCinematicBlur {
+  0% { opacity: 0; filter: blur(16px); transform: scale(1.1); }
+  100% { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+@keyframes enterPop {
+  0% { opacity: 0; transform: translateY(20px) scale(0.8); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ==========================================================================
+   HERO TEXT CONTINUOUS ANIMATIONS
+   ========================================================================== */
+@keyframes breatheGlow {
+  0%, 100% { text-shadow: 0 0 10px rgba(255, 255, 255, 0); }
+  50% { text-shadow: 0 0 40px rgba(255, 255, 255, 0.4), 0 0 15px var(--brand); }
+}
+
+@keyframes strokePulse {
+  0%, 100% { 
+    -webkit-text-stroke-color: rgba(255, 255, 255, 0.25); 
+    filter: drop-shadow(0 0 0px transparent); 
+  }
+  50% { 
+    -webkit-text-stroke-color: var(--brand-light); 
+    filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.4)); 
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+/* ==========================================================================
+   FOUNDER CARD (Added from reference)
+   ========================================================================== */
+.founder-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: #fffdf8; /* Soft cream matching the reference */
+  border: 1px solid rgba(184, 134, 11, 0.15); /* Subtle golden border */
+  border-radius: 20px;
+  padding: 28px;
+  margin: 40px 0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.03);
+}
+
+.founder-img-wrap {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  padding: 4px; /* Creates the space for the gradient ring */
+  background: linear-gradient(135deg, #d4af37, #aa7c11, #f3e5ab); /* Golden gradient ring */
+  flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2);
+}
+
+.founder-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #fffdf8; /* Matches the card background to separate image from ring */
+  display: block;
+}
+
+.founder-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.founder-role {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #b8860b; /* Golden brown matching the reference */
+}
+
+.founder-name {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* Mobile Responsiveness for Founder Card */
+@media (max-width: 600px) {
+  .founder-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 32px 20px;
+    gap: 20px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1045,7 +1257,12 @@ p + p {
 </div>
 
 <section class="hero" id="home">
-  <div class="hero-bg"></div>
+    <div class="hero-bg">
+    <video autoplay loop muted playsinline>
+      <source src="bgvideo.mp4" type="video/mp4">
+    </video>
+  </div>
+
   <div class="hero-grid"></div>
 
   <div class="hero-deco">
@@ -1062,7 +1279,7 @@ p + p {
 
   <div class="hero-content">
     <div class="hero-eyebrow">
-      <span>Est. 1995 — Akkaraipattu, Sri Lanka</span>
+      <span>Est. 2000 — Akkaraipattu, Sri Lanka</span>
     </div>
 
     <h1 class="hero-brand">
@@ -1073,8 +1290,7 @@ p + p {
 
     <p class="hero-tagline">Print That Speaks For Itself.</p>
     <p class="hero-desc">
-      Three decades of precision offset printing. From wedding cards to corporate stationery —
-      sharp, vibrant, and delivered on time, every time.
+      We offer all kinds of offset printing, book binding, wedding card printing, visiting card printing, ID card printing, rubber stamp making, digital board printing, leaflet printing, office letterhead printing, and invoice and bill printing.
     </p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">
@@ -1087,7 +1303,7 @@ p + p {
 
   <div class="hero-stats">
     <div class="hero-stat">
-      <span class="hero-stat-num">30+</span>
+      <span class="hero-stat-num">25+</span>
       <span class="hero-stat-label">Years Experience</span>
     </div>
     <div class="hero-stat">
@@ -1113,7 +1329,7 @@ p + p {
         <img src="about-shop.jpg" alt="Riha Offset Printers — inside the press room"/>
       </div>
       <div class="about-card-accent">
-        <strong>30+</strong>
+        <strong>25+</strong>
         <span>Years of Trust</span>
       </div>
     </div>
@@ -1121,8 +1337,20 @@ p + p {
     <div class="about-content">
       <div class="section-tag">About Us</div>
       <h2 class="section-title">Craftsmanship Meets Modern Printing Technology</h2>
-      <p>Founded in 1995, Riha Offset Printers has grown from a humble printing shop into one of the most trusted names in the offset printing industry. Three decades of hands-on experience, one promise — unmatched quality, on time, every time.</p>
+      <p>Founded in 2000, Riha Offset Printers has grown from a humble printing shop into one of the most trusted names in the offset printing industry. Three decades of hands-on experience, one promise — unmatched quality, on time, every time.</p>
       <p>We combine time-honored craftsmanship with modern offset technology to produce prints that are sharp, vibrant, and durable. From small businesses to large corporates, clients trust us because we treat every job with equal care.</p>
+      <p>We combine time-honored craftsmanship with modern offset technology to produce prints that are sharp, vibrant, and durable. From small businesses to large corporates, clients trust us because we treat every job with equal care.</p>
+
+      <div class="founder-card">
+        <div class="founder-img-wrap">
+          <img src="founder.jpg" alt="R. Mohamed Ikram - Managing Director" />
+        </div>
+        <div class="founder-info">
+          <span class="founder-role">Managing Director</span>
+          <h3 class="founder-name">R. Mohamed Ikram</h3>
+        </div>
+      </div>
+      <div class="about-pillars">
 
       <div class="about-pillars">
         <div class="pillar">
@@ -1156,20 +1384,70 @@ p + p {
     <h2 class="section-title">All-in-One Printing Solutions</h2>
     <p>From offset to digital — we handle every print requirement under one roof with expert craftsmanship.</p>
   </div>
-  <div class="services-grid">
-    <div class="service-card"><div class="service-icon">🖨️</div><h3>Offset Printing</h3><p>High-volume, high-quality offset printing for all commercial needs. Vivid colors, crisp lines.</p></div>
-    <div class="service-card"><div class="service-icon">📚</div><h3>Book Binding</h3><p>Perfect binding, saddle-stitching, and hardcover options for books, journals, and reports.</p></div>
-    <div class="service-card"><div class="service-icon">💍</div><h3>Wedding Cards</h3><p>Elegant, custom-designed wedding invitations and cards with premium finishing options.</p></div>
-    <div class="service-card"><div class="service-icon">💼</div><h3>Visiting Cards</h3><p>Professional business cards printed on quality stock — matte, gloss, and soft-touch finishes.</p></div>
-    <div class="service-card"><div class="service-icon">🪪</div><h3>ID Cards</h3><p>Durable ID and membership cards for schools, corporates, and organizations.</p></div>
-    <div class="service-card"><div class="service-icon">🔖</div><h3>Rubber Stamps</h3><p>Custom rubber and self-inking stamps for offices, schools, and businesses of any size.</p></div>
-    <div class="service-card"><div class="service-icon">📢</div><h3>Digital Board Printing</h3><p>Large-format digital prints for boards, banners, and outdoor display signage.</p></div>
-    <div class="service-card"><div class="service-icon">📄</div><h3>Leaflets & Flyers</h3><p>Eye-catching leaflets and promotional flyers for marketing and event campaigns.</p></div>
-    <div class="service-card"><div class="service-icon">🏢</div><h3>Office Letterheads</h3><p>Branded corporate letterheads that make a strong professional impression.</p></div>
-    <div class="service-card"><div class="service-icon">🧾</div><h3>Invoices & Bills</h3><p>Custom-numbered invoice books, receipt pads, and billing stationery for all businesses.</p></div>
-    <div class="service-card"><div class="service-icon">🎨</div><h3>Brochures & Catalogs</h3><p>Multi-page folded brochures and product catalogs with precision color matching.</p></div>
-    <div class="service-card"><div class="service-icon">📦</div><h3>All Other Works</h3><p>Have a custom requirement? We handle all kinds of print projects. Just ask us!</p></div>
-  </div>
+<div class="services-grid">
+    <div class="service-card">
+        <div class="service-icon"><span class="material-symbols-outlined" style="font-size: 40px;">print</span></div>
+        <h3>Offset Printing</h3>
+        <p>High-volume, high-quality offset printing for all commercial needs. Vivid colors, crisp lines.</p>
+    </div>
+    <div class="service-card">
+        <div class="service-icon"><span class="material-symbols-outlined" style="font-size: 40px;">menu_book</span></div>
+        <h3>Book Binding</h3>
+        <p>Perfect binding, saddle-stitching, and hardcover options for books, journals, and reports.</p>
+    </div>
+    <div class="service-card">
+        <div class="service-icon"><span class="material-symbols-outlined" style="font-size: 40px;">celebration</span></div>
+        <h3>Wedding Cards</h3>
+        <p>Elegant, custom-designed wedding invitations and cards with premium finishing options.</p>
+    </div>
+    <div class="service-card">
+        <div class="service-icon"><span class="material-symbols-outlined" style="font-size: 40px;">contact_mail</span></div>
+        <h3>Visiting Cards</h3>
+        <p>Professional business cards printed on quality stock — matte, gloss, and soft-touch finishes.</p>
+    </div>
+    <div class="service-card">
+        <div class="service-icon"><span class="material-symbols-outlined" style="font-size: 40px;">badge</span></div>
+        <h3>ID Cards</h3>
+        <p>Durable ID and membership cards for schools, corporates, and organizations.</p>
+    </div>
+    <div class="service-card">
+        <div class="service-icon"><span class="material-symbols-outlined" style="font-size: 40px;">approval</span></div>
+        <h3>Rubber Stamps</h3>
+        <p>Custom rubber and self-inking stamps for offices, schools, and businesses of any size.</p>
+    </div>
+    <div class="service-card">
+        <div class="service-icon"><span class="material-symbols-outlined" style="font-size: 40px;">ad_units</span></div>
+        <h3>Digital Board Printing</h3>
+        <p>Large-format digital prints for boards, banners, and outdoor display signage.</p>
+    </div>
+    <div class="service-card">
+        <div class="service-icon"><span class="material-symbols-outlined" style="font-size: 40px;">description</span></div>
+        <h3>Leaflets & Flyers</h3>
+        <p>Eye-catching leaflets and promotional flyers for marketing and event campaigns.</p>
+    </div>
+    <div class="service-card">
+        <div class="service-icon"><span class="material-symbols-outlined" style="font-size: 40px;">corporate_fare</span></div>
+        <h3>Office Letterheads</h3>
+        <p>Branded corporate letterheads that make a strong professional impression.</p>
+    </div>
+    <div class="service-card">
+        <div class="service-icon"><span class="material-symbols-outlined" style="font-size: 40px;">receipt_long</span></div>
+        <h3>Invoices & Bills</h3>
+        <p>Custom-numbered invoice books, receipt pads, and billing stationery for all businesses.</p>
+    </div>
+    <div class="service-card">
+        <div class="service-icon"><span class="material-symbols-outlined" style="font-size: 40px;">auto_stories</span></div>
+        <h3>Brochures & Catalogs</h3>
+        <p>Multi-page folded brochures and product catalogs with precision color matching.</p>
+    </div>
+    <div class="service-card">
+        <div class="service-icon"><span class="material-symbols-outlined" style="font-size: 40px;">inventory_2</span></div>
+        <h3>All Other Works</h3>
+        <p>Have a custom requirement? We handle all kinds of print projects. Just ask us!</p>
+    </div>
+</div>
+
+
 </section>
 
 <section class="gallery" id="gallery">
@@ -1215,7 +1493,7 @@ p + p {
     <div class="why-content">
       <div class="section-tag">Why Choose Us</div>
       <h2 class="section-title">Three Decades of<br/>Printing Excellence</h2>
-      <p>Since 1995, we have refined our process to deliver prints that exceed expectations — every single time. Our clients return because the results speak for themselves.</p>
+      <p>Since 2000, we have refined our process to deliver prints that exceed expectations — every single time. Our clients return because the results speak for themselves.</p>
       <div class="why-features">
         <div class="why-feature">
           <span class="why-feature-num">01</span>
@@ -1249,7 +1527,7 @@ p + p {
     </div>
     <div class="why-visual">
       <div class="why-visual-card">
-        <span class="num">30+</span>
+        <span class="num">25+</span>
         <span class="lbl">Years in the Industry</span>
       </div>
       <div class="why-visual-card">
@@ -1272,36 +1550,45 @@ p + p {
       <p>Whether you have a quote in mind or need advice on your print project — we're just a call or WhatsApp away.</p>
       <div class="contact-items">
         <div class="contact-item">
-          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-icon">
+            <img src="https://i.ibb.co/Z6LJbbyk/phone1.png" alt="Phone logo" border="0">
+          </div>
           <div class="contact-item-body">
             <strong>Phone</strong>
             <a href="tel:0773546981" id="displayPhone">077 35 46 981</a>
+            <a href="tel:0776970883" id="displayPhone2">077 69 70 883</a>
           </div>
         </div>
         <div class="contact-item">
-          <div class="contact-item-icon">💬</div>
+          <div class="contact-item-icon">
+            <img src="https://i.ibb.co/W4JHGmzZ/Whats-App-icon.png" alt="WhatsApp icon" border="0">
+          </div>
           <div class="contact-item-body">
             <strong>WhatsApp</strong>
             <a href="https://wa.me/94776970883" target="_blank" id="displayWa1">077 69 70 883</a>
-            <a href="https://wa.me/94761808337" target="_blank" id="displayWa2">076 18 088 337</a>
+            <a href="https://wa.me/94761808837" target="_blank" id="displayWa2">+94 (76) 180 8837</a>
           </div>
         </div>
         <div class="contact-item">
-          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-icon">
+            <img src="https://i.ibb.co/MD3Sq93j/Gmail-icon-2020-svg.png" alt="Gmail icon" border="0">
+          </div>
           <div class="contact-item-body">
             <strong>Email</strong>
             <a href="mailto:rameezikram64@gmail.com" id="displayEmail">rameezikram64@gmail.com</a>
           </div>
         </div>
         <div class="contact-item">
-          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-icon">
+            <img src="https://i.ibb.co/v4gRP7dK/google-maps-pin-PNG26.png" alt="Google maps pin" border="0">
+          </div>
           <div class="contact-item-body">
             <strong>Location</strong>
             <span id="displayLocation">Main Street, Akkaraipattu, Sri Lanka</span>
           </div>
         </div>
       </div>
-    </div>
+
 
     <div class="contact-form-box">
       <h3>Send Us a Message</h3>
@@ -1331,8 +1618,9 @@ p + p {
 
 <div class="map-strip">
   <iframe
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15840.039!2d81.8378!3d7.2158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae676e0b3e6f28b%3A0x1234!2sAkkaraipattu%2C+Sri+Lanka!5e0!3m2!1sen!2slk!4v1"
-    allowfullscreen="" loading="lazy">
+    src="https://www.google.com/maps?q=Riha%20Offset%20Printers,%206VC2%2BQGW,%20Akkaraipattu,%20Sri%20Lanka&output=embed"
+    allowfullscreen=""
+    loading="lazy">
   </iframe>
   <div class="map-overlay"></div>
 </div>
@@ -1347,7 +1635,7 @@ p + p {
           <span>Akkaraipattu, Sri Lanka</span>
         </div>
       </a>
-      <p>Delivering print excellence since 1995. Your trusted partner for all offset printing needs in Sri Lanka's Eastern Province.</p>
+      <p>Delivering print excellence since 2000. Your trusted partner for all offset printing needs in Sri Lanka's Eastern Province.</p>
     </div>
     <div class="footer-col">
       <h4>Services</h4>
@@ -1383,9 +1671,9 @@ p + p {
       <svg viewBox="0 0 24 24" fill="#25d366" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       <div><span id="waDisplayNum1">077 69 70 883</span><span>WhatsApp</span></div>
     </a>
-    <a href="https://wa.me/94761808337" target="_blank" class="wa-option" id="waLink2">
+    <a href="https://wa.me/+94 (76) 180 8837" target="_blank" class="wa-option" id="waLink2">
       <svg viewBox="0 0 24 24" fill="#25d366" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      <div><span id="waDisplayNum2">076 18 088 337</span><span>WhatsApp</span></div>
+      <div><span id="waDisplayNum2">+94 (76) 180 8837</span><span>WhatsApp</span></div>
     </a>
   </div>
   <button class="wa-btn" id="waToggle" aria-label="WhatsApp">
@@ -1394,14 +1682,17 @@ p + p {
 </div>
 
 <script type="module">
-  const firebaseConfig = {
-    apiKey:            "YOUR_API_KEY",
-    authDomain:        "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId:         "YOUR_PROJECT_ID",
-    storageBucket:     "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-    appId:             "YOUR_APP_ID"
-  };
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBRYxMf6wXLuUh8yCrkFITmOkHTjHJE1_A",
+  authDomain: "riha-offset.firebaseapp.com",
+  databaseURL: "https://riha-offset-default-rtdb.firebaseio.com",
+  projectId: "riha-offset",
+  storageBucket: "riha-offset.firebasestorage.app",
+  messagingSenderId: "334542366995",
+  appId: "1:334542366995:web:485a9805a30bc1548ad2e6",
+  measurementId: "G-85NEVFLRYK"
+};
 
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -1421,6 +1712,8 @@ p + p {
       if (!snap.exists()) return;
       const d = snap.data();
       if (d.phone) { const el=document.getElementById('displayPhone'); if(el){el.textContent=d.phone;el.href='tel:'+d.phone.replace(/\s/g,'');} }
+      if (d.phone2) { const el2=document.getElementById('displayPhone2'); if(el2){el2.textContent=d.phone2;el2.href='tel:'+d.phone2.replace(/\s/g,'');} }
+
       if (d.wa1Display) {
         const e1=document.getElementById('displayWa1'),n1=document.getElementById('waDisplayNum1'),l1=document.getElementById('waLink1');
         if(e1) e1.textContent=d.wa1Display;
