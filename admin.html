@@ -46,6 +46,7 @@
     .admin-header { margin-bottom: 30px; text-align: center; }
     .admin-header h1 { font-size: 24px; font-weight: 600; color: #fff; margin-bottom: 8px; }
     .admin-header p { font-size: 14px; color: rgba(255,255,255,0.5); }
+
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -67,6 +68,7 @@
       transition: all 0.2s;
     }
     .logout-btn:hover { border-color: var(--danger); color: var(--danger); }
+
     .google-btn {
       width: 100%;
       background: #fff;
@@ -90,6 +92,7 @@
       font-size: 13px;
       margin-top: 15px;
     }
+
     .form-group { margin-bottom: 20px; }
     .form-group label {
       display: block;
@@ -143,19 +146,13 @@
       transform: translateY(-100px);
       transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      z-index: 2000;
     }
     .toast.show { transform: translateY(0); }
     .loading-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(13, 17, 23, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 18px;
+      position: fixed; inset: 0; background: rgba(13, 17, 23, 0.9);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1000; color: var(--accent); font-weight: 600; font-size: 18px;
       transition: opacity 0.3s;
     }
   </style>
@@ -163,7 +160,7 @@
 <body>
 
   <div class="loading-overlay" id="loader">Checking authentication...</div>
-  <div class="toast" id="toast">Settings saved successfully!</div>
+  <div class="toast" id="toast">Settings updated successfully!</div>
 
   <!-- Login Screen -->
   <div class="login-container hidden" id="loginView">
@@ -187,13 +184,13 @@
 
     <div class="admin-header">
       <h1>Contact Details Manager</h1>
-      <p>Update the information displayed across the website.</p>
+      <p>Edit only the fields you want to change. Blank fields will stay as they are.</p>
     </div>
 
     <form id="adminForm">
       <div class="form-group">
         <label>Main Phone Number</label>
-        <input type="text" id="inpPhone" placeholder="e.g. 077 35 46 981" required>
+        <input type="text" id="inpPhone" placeholder="e.g. 077 35 46 981 (Leave blank to keep current)">
       </div>
 
       <div class="input-row">
@@ -221,12 +218,12 @@
 
       <div class="form-group">
         <label>Email Address</label>
-        <input type="email" id="inpEmail" placeholder="rameezikram64@gmail.com" required>
+        <input type="email" id="inpEmail" placeholder="rameezikram64@gmail.com">
       </div>
 
       <div class="form-group">
         <label>Location Text</label>
-        <input type="text" id="inpLocation" placeholder="Main Street, Akkaraipattu, Sri Lanka" required>
+        <input type="text" id="inpLocation" placeholder="Main Street, Akkaraipattu, Sri Lanka">
       </div>
 
       <button type="submit" class="save-btn" id="btnSave">Save Changes</button>
@@ -235,17 +232,17 @@
 
   <script type="module">
     // ============================================================
-    // 1. PASTE YOUR FIREBASE CONFIG HERE
+    // 1. FIREBASE CONFIG
     // ============================================================
-   const firebaseConfig = {
-  apiKey: "AIzaSyCSmaXDuUVmsRurkq2LVczWLMjisl9LuYc",
-  authDomain: "rihaoffset.firebaseapp.com",
-  projectId: "rihaoffset",
-  storageBucket: "rihaoffset.firebasestorage.app",
-  messagingSenderId: "704949482320",
-  appId: "1:704949482320:web:99155529b98a35d1b9b255",
-  measurementId: "G-SGEKCZ31WR"
-};
+    const firebaseConfig = {
+      apiKey: "AIzaSyCSmaXDuUVmsRurkq2LVczWLMjisl9LuYc",
+      authDomain: "rihaoffset.firebaseapp.com",
+      projectId: "rihaoffset",
+      storageBucket: "rihaoffset.firebasestorage.app",
+      messagingSenderId: "704949482320",
+      appId: "1:704949482320:web:99155529b98a35d1b9b255",
+      measurementId: "G-SGEKCZ31WR"
+    };
 
     const ALLOWED_ADMIN_EMAIL = "rihaoffsetprinters@gmail.com";
 
@@ -301,7 +298,6 @@
             await loadData();
             adminView.classList.remove('hidden');
           } else {
-            // Immediately sign out unauthorized Google accounts
             await signOut(auth);
             adminView.classList.add('hidden');
             loginView.classList.remove('hidden');
@@ -333,7 +329,7 @@
       await signOut(auth);
     });
 
-    // Fetch current data
+    // Fetch current data and populate inputs
     async function loadData() {
       try {
         const snap = await getDoc(doc(db, 'settings', 'contact'));
@@ -354,26 +350,30 @@
       }
     }
 
-    // Save updated data
+    // Save only non-empty fields using merge: true
     document.getElementById('adminForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!db || !auth.currentUser) return alert("Not authenticated!");
 
+      const dataToSave = {};
+
+      if (fields.phone.value.trim()) dataToSave.phone = fields.phone.value.trim();
+      if (fields.wa1Display.value.trim()) dataToSave.wa1Display = fields.wa1Display.value.trim();
+      if (fields.wa1Link.value.trim()) dataToSave.wa1Link = fields.wa1Link.value.trim().replace(/\s|\+/g, '');
+      if (fields.wa2Display.value.trim()) dataToSave.wa2Display = fields.wa2Display.value.trim();
+      if (fields.wa2Link.value.trim()) dataToSave.wa2Link = fields.wa2Link.value.trim().replace(/\s|\+/g, '');
+      if (fields.email.value.trim()) dataToSave.email = fields.email.value.trim();
+      if (fields.location.value.trim()) dataToSave.location = fields.location.value.trim();
+
+      if (Object.keys(dataToSave).length === 0) {
+        return alert("Please enter at least one field to update.");
+      }
+
       btnSave.disabled = true;
       btnSave.textContent = "Saving...";
 
-      const dataToSave = {
-        phone: fields.phone.value.trim(),
-        wa1Display: fields.wa1Display.value.trim(),
-        wa1Link: fields.wa1Link.value.trim().replace(/\s|\+/g, ''),
-        wa2Display: fields.wa2Display.value.trim(),
-        wa2Link: fields.wa2Link.value.trim().replace(/\s|\+/g, ''),
-        email: fields.email.value.trim(),
-        location: fields.location.value.trim()
-      };
-
       try {
-        await setDoc(doc(db, 'settings', 'contact'), dataToSave);
+        await setDoc(doc(db, 'settings', 'contact'), dataToSave, { merge: true });
         showToast();
       } catch (error) {
         alert("Error saving data: " + error.message);
